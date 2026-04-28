@@ -287,6 +287,9 @@ section { padding: 120px 60px; }
   transform: translateY(-4px);
   box-shadow: 0 20px 60px rgba(34,211,238,0.08);
 }
+.project-link {
+  display: block; text-decoration: none; color: inherit;
+}
 .project-card:nth-child(even) { grid-template-columns: 1.2fr 1; }
 .project-card:nth-child(even) .project-info { order: 2; }
 .project-card:nth-child(even) .project-visual { order: 1; }
@@ -440,7 +443,20 @@ footer p { font-size: 13px; color: var(--muted); font-family: 'JetBrains Mono', 
 
 <!-- Nav -->
 <nav id="navbar">
-  <div class="nav-logo">vf_portfolio<span style="color:#64748b">.</span><span style="color:var(--indigo)">dev</span></div>
+  <div class="nav-logo">
+    <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect width="40" height="40" rx="10" fill="rgba(34,211,238,0.08)" stroke="rgba(34,211,238,0.35)" stroke-width="1.2"/>
+      <text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle"
+        font-family="JetBrains Mono, monospace" font-size="14" font-weight="700"
+        fill="url(#vf-grad)" letter-spacing="1">VF</text>
+      <defs>
+        <linearGradient id="vf-grad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#22d3ee"/>
+          <stop offset="100%" stop-color="#818cf8"/>
+        </linearGradient>
+      </defs>
+    </svg>
+  </div>
   <ul class="nav-links">
     <li><a href="#about">Про мене</a></li>
     <li><a href="#skills">Стек</a></li>
@@ -473,7 +489,6 @@ footer p { font-size: 13px; color: var(--muted); font-family: 'JetBrains Mono', 
 <!-- About -->
 <section id="about">
   <div class="reveal">
-    <p class="section-label">// 01. про мене</p>
     <h2 class="section-title">Хто я <em>такий</em></h2>
   </div>
   <div class="about-grid">
@@ -508,7 +523,6 @@ footer p { font-size: 13px; color: var(--muted); font-family: 'JetBrains Mono', 
 <!-- Skills -->
 <section id="skills">
   <div class="reveal">
-    <p class="section-label">// 02. стек</p>
     <h2 class="section-title">Технології <em>&</em> інструменти</h2>
   </div>
   <div class="skills-grid reveal" id="skills-grid"></div>
@@ -517,14 +531,13 @@ footer p { font-size: 13px; color: var(--muted); font-family: 'JetBrains Mono', 
 <!-- Projects -->
 <section id="projects">
   <div class="reveal">
-    <p class="section-label">// 03. проекти</p>
     <h2 class="section-title">Вибрані <em>роботи</em></h2>
   </div>
   <div class="projects-list">
 
-    <div class="project-card reveal">
+    <a class="project-link reveal" href="https://nextapp-mu-gilt.vercel.app/dashboard" target="_blank" rel="noopener noreferrer">
+    <div class="project-card">
       <div class="project-info">
-        <div class="project-num">// project_01</div>
         <h3 class="project-title">Крипто Live</h3>
         <p class="project-desc">Односторінковий застосунок для моніторингу курсів криптовалют у реальному часі. Live‑дані через WebSocket (Binance), REST API для курсів валют та погоди.</p>
         <div class="project-tags">
@@ -539,10 +552,11 @@ footer p { font-size: 13px; color: var(--muted); font-family: 'JetBrains Mono', 
         <canvas class="proj-canvas" id="proj1"></canvas>
       </div>
     </div>
+    </a>
 
-    <div class="project-card reveal">
+    <a class="project-link reveal" href="https://weather-widget-six-smoky.vercel.app/signin" target="_blank" rel="noopener noreferrer">
+    <div class="project-card">
       <div class="project-info">
-        <div class="project-num">// project_02</div>
         <h3 class="project-title">Віджет погоди</h3>
         <p class="project-desc">Дашборд погоди з авторизацією, вибором міста та метриками. Пошук через Open‑Meteo Geocoding, перемикання теми, графіки через Recharts.</p>
         <div class="project-tags">
@@ -558,10 +572,11 @@ footer p { font-size: 13px; color: var(--muted); font-family: 'JetBrains Mono', 
         <canvas class="proj-canvas" id="proj2"></canvas>
       </div>
     </div>
+    </a>
 
-    <div class="project-card reveal">
+    <a class="project-link reveal" href="https://dashboard-omega-sandy-89.vercel.app/login" target="_blank" rel="noopener noreferrer">
+    <div class="project-card">
       <div class="project-info">
-        <div class="project-num">// project_03</div>
         <h3 class="project-title">Фінансовий трекер</h3>
         <p class="project-desc">Мінімалістичний застосунок для управління фінансами. CRUD транзакцій, категорії, фільтрація, баланс та коефіцієнт заощаджень за місяць. Повний fullstack на Next.js.</p>
         <div class="project-tags">
@@ -577,6 +592,7 @@ footer p { font-size: 13px; color: var(--muted); font-family: 'JetBrains Mono', 
         <canvas class="proj-canvas" id="proj3"></canvas>
       </div>
     </div>
+    </a>
 
   </div>
 </section>
@@ -584,7 +600,6 @@ footer p { font-size: 13px; color: var(--muted); font-family: 'JetBrains Mono', 
 <!-- Contact -->
 <section id="contact">
   <div class="reveal">
-    <p class="section-label">// 04. контакти</p>
     <h2 class="section-title">Давайте <em>поговоримо</em></h2>
   </div>
   <div class="contact-layout">
@@ -621,26 +636,6 @@ footer p { font-size: 13px; color: var(--muted); font-family: 'JetBrains Mono', 
         </a>
       </div>
     </div>
-
-    <div class="contact-form reveal" id="contact-form">
-      <div class="form-group">
-        <label class="form-label">// ім'я</label>
-        <input class="form-input" type="text" id="f-name" placeholder="Ваше ім'я"/>
-      </div>
-      <div class="form-group">
-        <label class="form-label">// email</label>
-        <input class="form-input" type="email" id="f-email" placeholder="email@example.com"/>
-      </div>
-      <div class="form-group">
-        <label class="form-label">// повідомлення</label>
-        <textarea class="form-textarea" id="f-msg" placeholder="Розкажіть про ваш проект..."></textarea>
-      </div>
-      <button class="form-submit" onclick="submitForm()">Надіслати повідомлення →</button>
-      <div class="form-success" id="form-success">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
-        Повідомлення надіслано! Відповім найближчим часом.
-      </div>
-    </div>
   </div>
 </section>
 
@@ -664,7 +659,7 @@ function animateCursor() {
   requestAnimationFrame(animateCursor);
 }
 animateCursor();
-document.querySelectorAll('a,button,.skill-badge,.stat-card,.contact-link,.project-card').forEach(el => {
+document.querySelectorAll('a,button,.skill-badge,.stat-card,.contact-link,.project-card,.project-link').forEach(el => {
   el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
   el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
 });
